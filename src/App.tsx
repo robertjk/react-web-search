@@ -1,7 +1,12 @@
+import WebSearch from "./WebSearch";
+
 import "./App.css";
 
-function App() {
-  return <p>App</p>;
+export default function App() {
+  return (
+    <>
+      <h1>Search</h1>
+      <WebSearch />
+    </>
+  );
 }
-
-export default App;
