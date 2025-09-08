@@ -1,13 +1,16 @@
 import { useEffect, useState, useTransition } from "react";
 
-import { fetchResults } from "./fetchResults";
 import type { SearchQuery, SearchResults as SearchResultsType } from "./types";
 import SearchInput from "./SearchInput";
 import SearchResults from "./SearchResults";
 
 import "./WebSearch.css";
 
-export default function WebSearch() {
+interface WebSearchProps {
+  fetchResults: (query: SearchQuery) => Promise<SearchResultsType>;
+}
+
+export default function WebSearch({ fetchResults }: WebSearchProps) {
   const [query, setSearchQuery] = useState<SearchQuery>("");
   const [isRequestPending, startRequestTransition] = useTransition();
   const [results, setResults] = useState<SearchResultsType | undefined>(
@@ -31,7 +34,7 @@ export default function WebSearch() {
     return () => {
       isRequestFresh = false;
     };
-  }, [query]);
+  }, [query, fetchResults]);
 
   function handleQueryChange(newQuery: SearchQuery) {
     setSearchQuery(newQuery);

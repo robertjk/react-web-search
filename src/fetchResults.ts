@@ -1,4 +1,4 @@
-import type { SearchQuery, SearchResults } from "./types";
+import type { SearchQuery, SearchResults } from "./WebSearch/types";
 
 const TIMEOUT_MIN = 1000; // 1s
 const TIMEOUT_MAX = 5000; // 5s
