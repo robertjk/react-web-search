@@ -12,7 +12,7 @@ interface WebSearchProps {
 
 export default function WebSearch({ fetchResults }: WebSearchProps) {
   const [query, setSearchQuery] = useState<SearchQuery>("");
-  const [isRequestPending, startRequestTransition] = useTransition();
+  const [isRequestPending, setIsRequestPending] = useState(false);
   const [results, setResults] = useState<SearchResultsType | undefined>(
     undefined
   );
@@ -20,16 +20,20 @@ export default function WebSearch({ fetchResults }: WebSearchProps) {
   useEffect(() => {
     let isRequestFresh = true;
 
-    startRequestTransition(async () => {
+    async function fetchResultsWrapper() {
       if (query === "") {
         setResults(undefined);
       } else {
+        setIsRequestPending(true);
         const newResults = await fetchResults(query);
         if (isRequestFresh) {
+          setIsRequestPending(false);
           setResults(newResults);
         }
       }
-    });
+    }
+
+    void fetchResultsWrapper();
 
     return () => {
       isRequestFresh = false;
@@ -43,8 +47,11 @@ export default function WebSearch({ fetchResults }: WebSearchProps) {
   return (
     <div className="WebSearch">
       <SearchInput onChange={handleQueryChange} />
-      {isRequestPending && !results && <p>Getting results...</p>}
-      {results && <SearchResults results={results} />}
+      {isRequestPending ? (
+        <p>Getting results...</p>
+      ) : (
+        results && <SearchResults results={results} />
+      )}
     </div>
   );
 }
