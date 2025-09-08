@@ -9,6 +9,7 @@ import "./WebSearch.css";
 
 export default function WebSearch() {
   const [query, setSearchQuery] = useState<SearchQuery>("");
+  const [isRequestPending, setIsRequestPending] = useState(false);
   const [results, setResults] = useState<SearchResultsType | undefined>(
     undefined
   );
@@ -23,11 +24,13 @@ export default function WebSearch() {
         setResults(undefined);
         const newResults = await fetchResults(query);
         if (fresh) {
+          setIsRequestPending(false);
           setResults(newResults);
         }
       }
     }
 
+    setIsRequestPending(true);
     void runQuery();
 
     return () => {
@@ -42,6 +45,7 @@ export default function WebSearch() {
   return (
     <div className="WebSearch">
       <SearchInput onChange={handleQueryChange} />
+      {isRequestPending && <p>Getting results...</p>}
       {results && <SearchResults results={results} />}
     </div>
   );
