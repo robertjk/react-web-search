@@ -5,7 +5,7 @@ interface SearchResultsProps {
 }
 
 export default function SearchResults({ results }: SearchResultsProps) {
-  const resultsEmpty = results.length > 0;
+  const resultsEmpty = results.length === 0;
 
   return resultsEmpty ? (
     <p>No results</p>
