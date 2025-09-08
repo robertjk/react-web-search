@@ -1,0 +1,5 @@
+.SearchResults {
+  display: flex;
+  flex-flow: column nowrap;
+  place-items: start;
+}
