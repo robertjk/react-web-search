@@ -23,6 +23,7 @@ export default function WebSearch({ fetchResults }: WebSearchProps) {
     async function fetchResultsWrapper() {
       if (query === "") {
         setResults(undefined);
+        setIsRequestPending(false);
       } else {
         setIsRequestPending(true);
         const newResults = await fetchResults(query);
