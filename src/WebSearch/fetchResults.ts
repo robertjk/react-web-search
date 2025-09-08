@@ -17,11 +17,13 @@ const RESULTS: SearchResults = [
 ];
 
 export function fetchResults(searchQuery: SearchQuery): Promise<SearchResults> {
+  console.log("Request started");
   const timeout = Math.random() * (TIMEOUT_MAX - TIMEOUT_MIN) + TIMEOUT_MIN;
   const results = RESULTS.map((result) => `${searchQuery}: ${result}`);
 
   return new Promise((resolve) => {
     setTimeout(() => {
+      console.log("Request finished");
       resolve(results);
     }, timeout);
   });

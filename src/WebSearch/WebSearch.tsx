@@ -9,7 +9,7 @@ import "./WebSearch.css";
 
 export default function WebSearch() {
   const [query, setSearchQuery] = useState<SearchQuery>("");
-  const [isRequestPending, startTransition] = useTransition();
+  const [isRequestPending, startRequestTransition] = useTransition();
   const [results, setResults] = useState<SearchResultsType | undefined>(
     undefined
   );
@@ -17,7 +17,7 @@ export default function WebSearch() {
   useEffect(() => {
     let isRequestFresh = true;
 
-    startTransition(async () => {
+    startRequestTransition(async () => {
       if (query === "") {
         setResults(undefined);
       } else {
@@ -40,11 +40,8 @@ export default function WebSearch() {
   return (
     <div className="WebSearch">
       <SearchInput onChange={handleQueryChange} />
-      {isRequestPending ? (
-        <p>Getting results...</p>
-      ) : (
-        results && <SearchResults results={results} />
-      )}
+      {isRequestPending && !results && <p>Getting results...</p>}
+      {results && <SearchResults results={results} />}
     </div>
   );
 }
