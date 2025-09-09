@@ -14,3 +14,10 @@ $ bun install
 ```bash
 $ bun run dev
 ```
+
+## Different solutions
+
+There are 2 different solutions, one on each branch:
+
+- `useEffect` - Uses `useEffect()`
+- `suspense-use` - Uses `Suspense` and `use()`
