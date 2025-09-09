@@ -1,4 +1,4 @@
-import { useEffect, useState, useTransition } from "react";
+import { Suspense, useMemo, useState } from "react";
 
 import type { SearchQuery, SearchResults as SearchResultsType } from "./types";
 import SearchInput from "./SearchInput";
@@ -12,34 +12,12 @@ interface WebSearchProps {
 
 export default function WebSearch({ fetchResults }: WebSearchProps) {
   const [query, setSearchQuery] = useState<SearchQuery>("");
-  const [isRequestPending, setIsRequestPending] = useState(false);
-  const [results, setResults] = useState<SearchResultsType | undefined>(
-    undefined
+  const resultsPromise = useMemo(
+    () => (query ? fetchResults(query) : undefined),
+    [query, fetchResults]
   );
 
-  useEffect(() => {
-    let isRequestFresh = true;
-
-    async function fetchResultsWrapper() {
-      if (query === "") {
-        setResults(undefined);
-        setIsRequestPending(false);
-      } else {
-        setIsRequestPending(true);
-        const newResults = await fetchResults(query);
-        if (isRequestFresh) {
-          setIsRequestPending(false);
-          setResults(newResults);
-        }
-      }
-    }
-
-    void fetchResultsWrapper();
-
-    return () => {
-      isRequestFresh = false;
-    };
-  }, [query, fetchResults]);
+  const showResults = query && resultsPromise;
 
   function handleQueryChange(newQuery: SearchQuery) {
     setSearchQuery(newQuery);
@@ -48,10 +26,10 @@ export default function WebSearch({ fetchResults }: WebSearchProps) {
   return (
     <div className="WebSearch">
       <SearchInput onChange={handleQueryChange} />
-      {isRequestPending ? (
-        <p>Getting results...</p>
-      ) : (
-        results && <SearchResults results={results} />
+      {showResults && (
+        <Suspense fallback={<p>Getting results...</p>}>
+          <SearchResults resultsPromise={resultsPromise} />
+        </Suspense>
       )}
     </div>
   );

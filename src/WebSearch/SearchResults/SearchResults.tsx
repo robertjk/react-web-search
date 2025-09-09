@@ -1,12 +1,15 @@
+import { use } from "react";
+
 import type { SearchResults } from "../types";
 
 import "./SearchResults.css";
 
 interface SearchResultsProps {
-  results: SearchResults;
+  resultsPromise: Promise<SearchResults>;
 }
 
-export default function SearchResults({ results }: SearchResultsProps) {
+export default function SearchResults({ resultsPromise }: SearchResultsProps) {
+  const results = use(resultsPromise);
   const resultsEmpty = results.length === 0;
 
   return resultsEmpty ? (
