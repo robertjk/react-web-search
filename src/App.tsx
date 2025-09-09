@@ -1,4 +1,4 @@
-import { fetchResults } from "./fetchResults";
+import { fetchResults } from "./api";
 import WebSearch from "./WebSearch";
 
 import "./App.css";
